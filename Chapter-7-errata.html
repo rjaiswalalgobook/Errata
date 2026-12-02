@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7 Errata</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each entry shows the printed text beside the correction. */
+:root{
+  --bg:#f7f6f3; --surface:#ffffff; --fg:#1d2330; --muted:#5c6475; --rule:#dcdad3;
+  --ok:#1f6b45; --ok-bg:#e2f1e8;
+  --code-bg:#efeee9; --accent:#274690;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171e; --surface:#1b1f28; --fg:#e7e9ee; --muted:#9aa2b3; --rule:#2c313d;
+  --ok:#7fd1a2; --ok-bg:#16301f; --code-bg:#242936; --accent:#9db4f5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171e; --surface:#1b1f28; --fg:#e7e9ee; --muted:#9aa2b3; --rule:#2c313d;
+  --ok:#7fd1a2; --ok-bg:#16301f; --code-bg:#242936; --accent:#9db4f5; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);margin:0;
+  padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:52rem;margin:0 auto}
+h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.2}
+h2{font-size:1.35rem;margin-top:2.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.sub{color:var(--muted);margin:.4rem 0 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.entry{padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .8rem}
+.where{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0}
+.box{min-width:0;padding:.7rem .9rem;border-radius:6px;font-size:.92rem;background:var(--surface);border:1px solid var(--rule)}
+.box .lab{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.box.fix{border-color:var(--ok);background:var(--ok-bg)} .box.fix .lab{color:var(--ok)}
+code,.m{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+.why{font-size:.93rem;margin:.5rem 0 0}
+@media (max-width:620px){.grid{grid-template-columns:1fr} h1{font-size:1.65rem}}
+</style>
+
+<main>
+<header>
+  <h1>Chapter 7 Errata</h1>
+  <p class="sub">Algorithms: A gentler approach, Chapter 7 “Backtracking and Dynamic Programming”</p>
+</header>
+
+<h2>Errors</h2>
+
+<article class="entry">
+  <div class="head"><span class="where">Comprehension quiz 7.1.1, item 4</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“show that <span class="m">T(n)</span> is <span class="m">O(2<sup><b>0.464</b>n</sup>)</span>”</div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">O(2<sup><b>0.465</b>n</sup>)</span></div>
+  </div>
+  <!--<p class="why">MISBT5 gives <span class="m">T(n) = T(n − 1) + T(n − 4) + poly(n)</span>, whose characteristic equation is <span class="m">r<sup>4</sup> = r<sup>3</sup> + 1</span>. The largest root is r ≈ 1.38028, and log<sub>2</sub>(1.38028) ≈ <b>0.46496</b>. Since 0.46496 &gt; 0.464, the bound <span class="m">2<sup>0.464n</sup></span> is slightly smaller than the true growth rate, so it cannot be an upper bound. With 0.465 it holds. (The other exponents in the chapter are rounded up, which is safe: log<sub>2</sub>(1.618) ≈ 0.694 is printed as 0.7, and log<sub>2</sub>(1.4656) ≈ 0.551 as 0.6. Here the rounding went down.)</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">p. 176 · Comprehension quiz 7.2.1, item 2 (call tree of GRIDBT)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“Using mathematical induction, show that the number of nodes is <span class="m">C(m+n−2, n−1)</span>.”</div>
+    <div class="box fix"><span class="lab">Should be</span>... show that the number of <b>leaves</b> is ...</div>
+  </div>
+  <!--<p class="why">The node count N satisfies <span class="m">N(m, n) = 1 + N(m−1, n) + N(m, n−1)</span> with <span class="m">N = 1</span> on the base case, whereas the binomial coefficient satisfies the same recurrence without the “+1”. So the induction asked for cannot succeed. Direct check: N(2,2) = 3 (binomial 2), N(3,3) = 11 (binomial 6), N(4,4) = 39 (binomial 20). Each leaf returns 1 and W(m, n) = C(m+n−2, n−1), so there are C(m+n−2, n−1) leaves. Every internal node has exactly two children, so the tree has 2·C − 1 nodes. The comparison in item 8 on p. 177 (“tremendous improvement from C(n+m−2, n−1)”) still holds, because 2C − 1 is Θ(C).</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">p. 185 · Comprehension quiz 7.2.3, item 1 (LISDP1Aug)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span><span class="m">if (include &lt; exclude)</span> then ...</div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">if (include <b>≤</b> exclude)</span> then ...</div>
+  </div>
+  <!--<p class="why">When A[i] ≤ A[j] the “include” case is not allowed and include = 0. If exclude is also 0 (no larger element is left), the printed test sends the tie to “include”, so the traceback picks an invalid element. For A[1…12] = [15, 18, 8, 11, 5, 12, 16, 2, 20, 9, 10, 4], FindSubsequence then returns 8, 11, 12, 16, 20, <b>9, 10, 4</b> instead of 8, 11, 12, 16, 20. In the margin example A[0…4] = [−1, 15, 8, 11, 2] it would return 8, 11, <b>2</b>, not the 8, 11 stated on p. 185. (WESDPAug on p. 181 breaks ties toward “exclude” and is correct.)</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">LISBT2, the two boxes titled LISBT2(A[1…m])</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>There are two boxes for LISBT2(A[1...m]). The second box has <span class="m">for j = 2 to m</span> and <span class="m">if (A[j] &gt; A[<b>i</b>])</span>.</div>
+    <div class="box fix"><span class="lab">Should be</span>Remove the first box. In the second box, <span class="m">for j = 2 to m</span>, <span class="m">if (A[j] &gt; A[<b>1</b>])</span>.</div>
+  </div>
+  <!--<p class="why">For the input A[1…m] there is no variable <span class="m">i</span>; the first element is A[1]. The first box repeats the second one and also uses the undefined <span class="m">i</span>. The general version with <span class="m">i</span> is the third box, for the input A[i…n].</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">LISDP2 and LISDP2Aug, last line</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span><span class="m">return(T[0])</span></div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">return(T[0] − 1)</span></div>
+  </div>
+  <!--<p class="why">T[i] is the length of the LIS of A[i…n] <b>that includes A[i]</b>. T[0] therefore counts the dummy element A[0] = −1, so it is one more than the LIS length. For A = [15, 18, 8, 11, 5, 12, 16, 2, 20, 9, 10, 4], T[0] = 6 and the LIS length is 5. Alternatively, state that T[0] − 1 is the answer, or return max<sub>i≥1</sub> T[i].</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Exercise 7.2, algorithm SATBT</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>SATBT has three tests (conflicting unit clauses, a unit clause x<sub>i</sub>, a unit clause ¬x<sub>i</sub>) and then branches on x<sub>1</sub>. </div>
+    <div class="box fix"><span class="lab">Should be</span>Add two base cases at the top: <span class="m">if (ψ has no clauses) return(True)</span> and <span class="m">if (ψ contains an empty clause) return(False)</span>.</div>
+  </div>
+  <!--<p class="why">For ψ = (x<sub>1</sub> ∨ x<sub>2</sub>), the call SATBT(ψ<sub>x1=True</sub>) receives a formula with no clauses and no variable x<sub>1</sub>. It has no unit clause, so it branches on x<sub>1</sub> again and the recursion never ends. As printed, the algorithm can never return True, so part (b), “prove the correctness”, cannot be done until the base cases are added.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Exercise 7.9, algorithm MUMBT</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span><span class="m">· <b>i</b> = 2</span><br><span class="m">· while (x<sub><b>i</b></sub> ≤ x<sub>1</sub> + 1) <b>j</b>++</span></div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">· <b>j</b> = 2</span><br><span class="m">· while (<b>j ≤ n and</b> x<sub><b>j</b></sub> ≤ x<sub>1</sub> + 1) j++</span></div>
+  </div>
+  <!--<p class="why">The loop variable is initialised as <span class="m">i</span> but incremented and used as <span class="m">j</span>. As written, <span class="m">j</span> is never initialised and the condition never changes. The loop also needs the bound <span class="m">j ≤ n</span>: when all remaining marks fit under one rug, j runs past x<sub>n</sub>, and the next call should be on the empty list.</p>-->
+</article>
+
+</main>
+</html>
