@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10 Errata</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each entry shows the printed text beside the correction. */
+:root{
+  --bg:#f7f6f3; --surface:#ffffff; --fg:#1d2330; --muted:#5c6475; --rule:#dcdad3;
+  --ok:#1f6b45; --ok-bg:#e2f1e8;
+  --code-bg:#efeee9; --accent:#274690;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171e; --surface:#1b1f28; --fg:#e7e9ee; --muted:#9aa2b3; --rule:#2c313d;
+  --ok:#7fd1a2; --ok-bg:#16301f; --code-bg:#242936; --accent:#9db4f5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171e; --surface:#1b1f28; --fg:#e7e9ee; --muted:#9aa2b3; --rule:#2c313d;
+  --ok:#7fd1a2; --ok-bg:#16301f; --code-bg:#242936; --accent:#9db4f5; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);margin:0;
+  padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:52rem;margin:0 auto}
+h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.2}
+h2{font-size:1.35rem;margin-top:2.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.sub{color:var(--muted);margin:.4rem 0 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.entry{padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .8rem}
+.where{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0}
+.box{min-width:0;padding:.7rem .9rem;border-radius:6px;font-size:.92rem;background:var(--surface);border:1px solid var(--rule)}
+.box .lab{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.box.fix{border-color:var(--ok);background:var(--ok-bg)} .box.fix .lab{color:var(--ok)}
+code,.m{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+.why{font-size:.93rem;margin:.5rem 0 0}
+@media (max-width:620px){.grid{grid-template-columns:1fr} h1{font-size:1.65rem}}
+</style>
+
+<main>
+<header>
+  <h1>Chapter 10 Errata</h1>
+  <p class="sub">Algorithms: A gentler approach, Chapter 10 “Network Flow Applications”</p>
+</header>
+
+
+<h2>Errors</h2>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 10.1: Exhaustive search for matching</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“… runs in time <span class="m">Ω(min(|L|, |R|)<sup>max(|L|, |R|)</sup>)</span>, which is clearly exponential time …”</div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">Ω(max(|L|, |R|)<sup>min(|L|, |R|)</sup>)</span> (every node of the smaller side picks a partner on the larger side), or, counting only injective pairings, <span class="m">max! / (max − min)!</span></div>
+  </div>
+  <!--<p class="why">The base and exponent are swapped. With |L| = 2 and |R| = 10 the printed expression is 2<sup>10</sup> = 1024, but there are only 10<sup>2</sup> = 100 ways to assign the two left nodes to right nodes (90 if the partners must differ), so it overstates the number of pairings an exhaustive search has to try. With |L| = 1 it gives 1 (the algorithm has |R| choices). For |L| = |R| = n the exact count n! is also below n<sup>n</sup>. The correction keeps the sentence’s point: the bound is exponential when the smaller side grows.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Figure 10.6, caption</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“The MIS consists of four nodes L<sub>1</sub>, L<sub>2</sub>, R<sub>1</sub>, <b>R<sub>3</sub></b>.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“The MIS consists of four nodes L<sub>1</sub>, L<sub>2</sub>, R<sub>1</sub>, <b>R<sub>2</sub></b>.”</div>
+  </div>
+  <!--<p class="why">The figure has the edges L<sub>1</sub>–R<sub>3</sub>, L<sub>2</sub>–R<sub>3</sub>, L<sub>3</sub>–R<sub>1</sub>, L<sub>3</sub>–R<sub>2</sub> and L<sub>3</sub>–R<sub>3</sub>. So R<sub>3</sub> is adjacent to both L<sub>1</sub> and L<sub>2</sub>, and {L<sub>1</sub>, L<sub>2</sub>, R<sub>1</sub>, R<sub>3</sub>} is not independent. I checked all 64 subsets: the only independent set of size 4 is {L<sub>1</sub>, L<sub>2</sub>, R<sub>1</sub>, R<sub>2</sub>}, and the maximum matching has size 2, so 6 − 2 = 4 agrees with the chapter’s formula.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 10.4: Claim 2, proof of the (if) direction</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“… and for a consumption node v, we have: f<sup>in</sup><sub>G</sub>({v}) − f<sup>out</sup><sub>G</sub>({v}) = f<sup>in</sup><sub>G′</sub>({v}) − f<sup>out</sup><sub>G′</sub>({v}) + <b>c(s, v)</b> = 0 + D(v) = D(v).”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… + <b>c(v, t)</b> = 0 + D(v) = D(v).”</div>
+  </div>
+  <!--<p class="why">A consumption node is joined to t, not to s. Removing its edge (v, t), which carries c(v, t) = D(v) units out of v, raises the net inflow by exactly that amount. The production-node line just above correctly uses c(s, v).</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Comprehension quiz 10.5.1, item 4</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“… and it also equals the <b>minimum</b> number of edge-disjoint s-t paths, we get that the maximum s-t flow value also equals the minimum cost of disconnecting t from s.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… and it also equals the <b>maximum</b> number of edge-disjoint s-t paths …”</div>
+  </div>
+  <!--<p class="why">Claim 1 (p. 264) and Theorem 10.3 are about the maximum number of edge-disjoint paths. The “minimum number of edge-disjoint paths” would be trivial (zero paths), and it is not the max-flow value.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 10.6: Claim 2, last line of the proof</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“This is the same as R − (Σ<sub>v∈B</sub> F(v) + Σ<sub>v∈F</sub> B(v) + Σ d(u, v)) = R − <b>c(F, B)</b>.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… = R − <b>c(S, T)</b>.”</div>
+  </div>
+  <!--<p class="why">Claim 2 is stated with c(S, T), and c(·, ·) is the capacity of an s-t cut; (F, B) is the pixel partition, which does not contain s and t.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">p. 269 · Team elimination, assumption on wins(i)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“We will assume that the current number of wins of the other teams is <b>at most</b> t<sub>1</sub>, that is, <span class="m">t<sub>1</sub> <b>&gt;</b> wins(i)</span> for all i &gt; 1. Otherwise, we can straightaway conclude that Team 1 has been eliminated.”</div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">t<sub>1</sub> <b>≥</b> wins(i)</span></div>
+  </div>
+  <!--<p class="why">“At most t<sub>1</sub>” and the “Otherwise” sentence both give ≥. A team with wins(i) = t<sub>1</sub> is not yet beyond Team 1, and the edge (v<sub>i</sub>, t) simply gets capacity t<sub>1</sub> − wins(i) = 0, which the construction allows. With the strict inequality the case wins(i) = t<sub>1</sub> would be wrongly declared as an immediate elimination.</p>-->
+</article>
+
+</main>
+</html>
