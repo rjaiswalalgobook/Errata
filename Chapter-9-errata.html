@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9 Errata</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each entry shows the printed text beside the correction. */
+:root{
+  --bg:#f7f6f3; --surface:#ffffff; --fg:#1d2330; --muted:#5c6475; --rule:#dcdad3;
+  --ok:#1f6b45; --ok-bg:#e2f1e8;
+  --code-bg:#efeee9; --accent:#274690;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171e; --surface:#1b1f28; --fg:#e7e9ee; --muted:#9aa2b3; --rule:#2c313d;
+  --ok:#7fd1a2; --ok-bg:#16301f; --code-bg:#242936; --accent:#9db4f5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171e; --surface:#1b1f28; --fg:#e7e9ee; --muted:#9aa2b3; --rule:#2c313d;
+  --ok:#7fd1a2; --ok-bg:#16301f; --code-bg:#242936; --accent:#9db4f5; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);margin:0;
+  padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:52rem;margin:0 auto}
+h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.2}
+h2{font-size:1.35rem;margin-top:2.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.sub{color:var(--muted);margin:.4rem 0 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.entry{padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .8rem}
+.where{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0}
+.box{min-width:0;padding:.7rem .9rem;border-radius:6px;font-size:.92rem;background:var(--surface);border:1px solid var(--rule)}
+.box .lab{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.box.fix{border-color:var(--ok);background:var(--ok-bg)} .box.fix .lab{color:var(--ok)}
+code,.m{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+.why{font-size:.93rem;margin:.5rem 0 0}
+@media (max-width:620px){.grid{grid-template-columns:1fr} h1{font-size:1.65rem}}
+</style>
+
+<main>
+<header>
+  <h1>Chapter 9 Errata</h1>
+  <p class="sub">Algorithms: A gentler approach, Chapter 9 “Network Flow”</p>
+</header>
+
+
+<h2>Errors</h2>
+
+<article class="entry">
+  <div class="head"><span class="where">Side margin “Linear/convex programming” (Section 9.1.3)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“Suppose we use gradient descent … to find the minimum. This is a hill-climbing method where we advance along the direction (determined by the gradient) that <b>increases</b> the value of the function.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… that <b>decreases</b> the value of the function.”</div>
+  </div>
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Claim 3.2, proof</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“assume <span class="m">f(u, v) &lt; <b>w</b>(u, v)</span>”</div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">f(u, v) &lt; <b>c</b>(u, v)</span></div>
+  </div>
+  <p class="why">Capacities are written c(·) throughout the chapter.</p>
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Side margin, the non-terminating example</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“These four augmentations can get repeated ad infinitum with the flow being (1 + Σ<sub>i</sub> 2a<sup>i</sup>), which converges to <b>4 + √5</b>.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… with the flow being 1 + Σ<sub>i≥1</sub> 2a<sup>i</sup>, which converges to <b>2 + √5</b> (≈ 4.24).”</div>
+  </div>
+  <!--<p class="why">The first augmentation gives 1, and the k-th round of four augmentations adds 2a<sup>2k−1</sup> + 2a<sup>2k</sup> (2a + 2a<sup>2</sup>, then 2a<sup>3</sup> + 2a<sup>4</sup>, as the margin says). So the sum starts at i = 1: Σ<sub>i≥1</sub> 2a<sup>i</sup> = 2a/(1 − a) = 2/a = 1 + √5, using 1 − a = a<sup>2</sup>. The total is 2 + √5. 4 + √5 would need the sum to start at i = 0. I checked this by running the four augmentations repeatedly: the flow is 3, 3.764, 4.056, … → 4.236, and the residual weights a<sup>3</sup>, a<sup>2</sup>, then a<sup>5</sup>, a<sup>4</sup> in the margin figures are right. The conclusion (far below the maximum 201) is unaffected.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Claim 2, last line of the proof</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span><span class="m">d<sub>f′</sub>(u) = d<sub>f′</sub>(v) + 1 <b>≤</b><sup>(claim 1)</sup> d<sub>f</sub>(v) + 1 = d<sub>f</sub>(u) + 2</span></div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">d<sub>f′</sub>(u) = d<sub>f′</sub>(v) + 1 <b>≥</b><sup>(claim 1)</sup> d<sub>f</sub>(v) + 1 = d<sub>f</sub>(u) + 2</span></div>
+  </div>
+  <!--<p class="why">Claim 1 says distances never decrease, so d<sub>f′</sub>(v) ≥ d<sub>f</sub>(v). The claim needs d<sub>f′</sub>(u) to be at least d<sub>f</sub>(u) + 2.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 9.3: Deriving the dual LP</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“if y<sub>1</sub>, …, y<sub>m</sub> ≥ 0 are such that for every i = 1, 2, …, n, we have <span class="m">A<sub><b>i1</b></sub> · y<sub>1</sub> + A<sub><b>i2</b></sub> · y<sub>2</sub> + … A<sub><b>im</b></sub> · y<sub>m</sub> ≥ c<sub>i</sub></span>”</div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">A<sub><b>1i</b></sub> · y<sub>1</sub> + A<sub><b>2i</b></sub> · y<sub>2</sub> + … + A<sub><b>mi</b></sub> · y<sub>m</sub> ≥ c<sub>i</sub></span></div>
+  </div>
+  <!--<p class="why">The coefficient of x<sub>i</sub> in the combined inequality is the i-th column of A weighted by y, as in the column vectors displayed just above and in the constraints of D-LP below. A<sub>i1</sub>, …, A<sub>im</sub> would be a row of A, which is not even defined when m ≠ n.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Paragraph after the dual LP (and before Theorem 9.2)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“What’s more interesting is that the dual optimal not only <b>lower</b> bounds the primal optimal, but they are equal!”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… the dual optimal not only <b>upper</b> bounds the primal optimal …”</div>
+  </div>
+  <!--<p class="why">P-LP is a maximization and D-LP a minimization; as the previous sentence says, every feasible D-LP value is an upper bound on every feasible P-LP value.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">From Cut-ILP solutions to cuts</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“Any feasible solution for Cut-ILP with value V gives an s-t cut with capacity <b>V</b>.” … “For any edge (i, j), y<sub>ij</sub> = 1 if and only if z<sub>i</sub> = 1 and z<sub>j</sub> = 0. Since otherwise, we can obtain a smaller value of the objective function.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“Any feasible solution for Cut-ILP with value V gives an s-t cut with capacity <b>at most V</b>.” Then: the constraints force y<sub>ij</sub> = 1 whenever z<sub>i</sub> = 1 and z<sub>j</sub> = 0, so V ≥ c(A, B), with equality for an optimal solution.</div>
+  </div>
+  <!--<p class="why">A feasible solution may set y<sub>ij</sub> = 1 on other edges too; the “otherwise we can obtain a smaller value” step only applies to an optimal solution. The conclusion (optimal Cut-ILP value = min-cut capacity) is unaffected.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Comprehension quiz 9.3.1, item 7</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“OPT3 = OPT4 follows from the ______ principle.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“OPT<b>2</b> = OPT<b>3</b> follows from the ______ principle.” (Answer: strong duality.)</div>
+  </div>
+  <!--<p class="why">LP3 and LP4 are the relaxed and integer vertex cover LPs. For general graphs they differ: on a triangle, OPT3 = 3/2 (all x<sub>i</sub> = 1/2) but OPT4 = 2. LP2 and LP3, on the other hand, are dual to each other (once the redundant bounds y<sub>ij</sub> ≤ 1 and x<sub>i</sub> ≤ 1 are dropped), so OPT2 = OPT3 by strong duality, which fits the blank. Items 8–12 then go through OPT1 ≤ OPT2 = OPT3 ≤ OPT4.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Exercise 9.13, D-LP</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>Minimize: <span class="m"><b>20</b>y′ + 16x′</span></div>
+    <div class="box fix"><span class="lab">Should be</span>Minimize: <span class="m"><b>40</b>y′ + 16x′</span></div>
+  </div>
+  <!--<p class="why">The dual objective takes its coefficients from the right-hand sides of P-LP, which are 16 and 40. (The dual constraints y′ + 2x′ ≥ 3 and 2y′ − x′ ≥ 1 match y′ ↔ y + 2x ≤ 40 and x′ ↔ 2y − x ≤ 16.) Solving both: P-LP has optimum 56 at (x, y) = (12.8, 14.4). The printed D-LP has optimum 36 at (x′, y′) = (1, 1), so the values do not match, contrary to the exercise; with 40y′ + 16x′ the optimum is 56 at the same point.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Exercise 9.16, the Set Cover instance (side margin)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“Let U = {1, 2, …, 15}, <b>D = 3</b>, and the 15 subsets are given below.” Element 15 belongs to <b>four</b> subsets: S<sub>7</sub> = {8, 14, 15}, S<sub>9</sub> = {10, 14, 15}, S<sub>10</sub> = {11, 12, 15} and S<sub>15</sub> = {5, 12, 15}.</div>
+    <div class="box fix"><span class="lab">Should be</span>Remove 15 from one of these four subsets (every element still appears in exactly three subsets afterwards), or set D = 4.</div>
+  </div>
+  <!--<p class="why">Part (a) states that every element is contained in at most D subsets, and part (e) uses this to prove a D-approximation. All other elements appear exactly three times.</p>-->
+</article>
+
+</main>
+</html>
