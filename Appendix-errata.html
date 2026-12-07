@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix Errata</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each entry shows the printed text beside the correction. */
+:root{
+  --bg:#f7f6f3; --surface:#ffffff; --fg:#1d2330; --muted:#5c6475; --rule:#dcdad3;
+  --ok:#1f6b45; --ok-bg:#e2f1e8;
+  --code-bg:#efeee9; --accent:#274690;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171e; --surface:#1b1f28; --fg:#e7e9ee; --muted:#9aa2b3; --rule:#2c313d;
+  --ok:#7fd1a2; --ok-bg:#16301f; --code-bg:#242936; --accent:#9db4f5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171e; --surface:#1b1f28; --fg:#e7e9ee; --muted:#9aa2b3; --rule:#2c313d;
+  --ok:#7fd1a2; --ok-bg:#16301f; --code-bg:#242936; --accent:#9db4f5; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);margin:0;
+  padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:52rem;margin:0 auto}
+h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.2}
+h2{font-size:1.35rem;margin-top:2.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.sub{color:var(--muted);margin:.4rem 0 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.entry{padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .8rem}
+.where{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0}
+.box{min-width:0;padding:.7rem .9rem;border-radius:6px;font-size:.92rem;background:var(--surface);border:1px solid var(--rule)}
+.box .lab{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.box.fix{border-color:var(--ok);background:var(--ok-bg)} .box.fix .lab{color:var(--ok)}
+code,.m{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+.why{font-size:.93rem;margin:.5rem 0 0}
+@media (max-width:620px){.grid{grid-template-columns:1fr} h1{font-size:1.65rem}}
+</style>
+<style>
+h2.app{margin-top:2.4em;font-size:1.7em}
+h3{font-size:1.15em;margin:1.6em 0 .6em;padding-bottom:.3em;border-bottom:1px solid currentColor;opacity:.85}
+nav.toc{margin:1em 0 0}nav.toc p{margin:.25em 0}nav.toc a{color:inherit;font-weight:600}
+</style>
+
+
+<main>
+<header>
+  <h1>Appendices A and B Errata</h1>
+  <p class="sub">Algorithms: A gentler approach, Appendix A “Proofs” and Appendix B “Algorithmic Experiments”</p>
+</header>
+
+<h2 id="A" class="app">Appendix A: Proofs</h2>
+
+<article class="entry">
+  <div class="head"><span class="where">Section A.2: Side margin, RecSS, the induction step</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“The induction hypothesis also says that if the result is <i>False</i>, there is no subset in <b>L, with L[1] included</b>, that sums to W.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… there is no subset in <b>L′</b> (that is, in L <b>with L[1] excluded</b>) that sums to W.”</div>
+  </div>
+  <!--<p class="why">The call RecSS(L′, W) is on the list without L[1]. The proof then needs exactly this: no subset without L[1] sums to W, and the second call settles the subsets that include L[1].</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section A.3: The General Method, Induction step, item 3</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“… so the new value of y is <b>y<sub>A</sub> = 2<sup>y<sub>B</sub></sup></b> and the new value of i is i<sub>A</sub> = i<sub>B</sub> + 1.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… the new value of y is <b>y<sub>A</sub> = 2 ⋅ y<sub>B</sub></b> …”</div>
+  </div>
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section A.4.1: Finding the pattern for the loop invariant</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“At the end of the first iteration, where i = 2, we have sum = a<sub>n−1</sub> ⋅ s + a<sub>n−2</sub>. At the end of the <b>first</b> iteration, where i = 3, we have …”</div>
+    <div class="box fix"><span class="lab">Should be</span>“At the end of the <b>second</b> iteration, where i = 3, …”</div>
+  </div>
+</article>
+
+
+
+
+
+
+
+
+
+
+
+
+<h2 id="B" class="app">Appendix B: Algorithmic Experiments</h2>
+
+<article class="entry">
+  <div class="head"><span class="where">Section B.4.1: Side margin, HybridKaratsuba</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>The three recursive calls are P = <b>Karatsuba</b>(A<sub>L</sub>, B<sub>L</sub>), Q = <b>Karatsuba</b>(S<sub>A</sub>, S<sub>B</sub>), R = <b>Karatsuba</b>(A<sub>R</sub>, B<sub>R</sub>).</div>
+    <div class="box fix"><span class="lab">Should be</span>P = <b>HybridKaratsuba</b>(A<sub>L</sub>, B<sub>L</sub>), Q = <b>HybridKaratsuba</b>(S<sub>A</sub>, S<sub>B</sub>), R = <b>HybridKaratsuba</b>(A<sub>R</sub>, B<sub>R</sub>).</div>
+  </div>
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section B.4.2: SummingTriple2 (Task 1)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>· while (A[K] ▢ A[I] + A[J]) K++<br>· if (A[K] == A[I] + A[J]) Found = True</div>
+    <div class="box fix"><span class="lab">Should be</span>· while (<b>K ≤ n and</b> A[K] ▢ A[I] + A[J]) K++<br>· if (<b>K ≤ n and</b> A[K] == A[I] + A[J]) Found = True</div>
+  </div>
+  <p class="why">When A[I] + A[J] is larger than every element (which happens often, e.g., for the largest I), K runs past n and A[K] is read out of bounds. The same check is needed in the if-statement.</p>
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section B.5.2: Pruning rule of AdditionChain (text and pseudocode)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>Text: “… if we have gone k steps, and S[k] ⋅ 2<sup>d−k</sup> &lt; n, then we won’t be able to reach n … So we prune the search if <b>log<sub>2</sub> S[k] &lt; log<sub>2</sub> n − k + d</b>.” Pseudocode: “if (d == k) return(False)” and “if (log<sub>2</sub> S[k] &lt; log<sub>2</sub> n − k + d) return(False)”.</div>
+    <div class="box fix"><span class="lab">Should be</span>Since S[1] = 1, the element S[k] is reached after k − 1 steps, so d − k + 1 steps remain:<br>· if (<b>k == d + 1</b>) return(False)<br>· if (<b>S[k] ⋅ 2<sup>d−k+1</sup> &lt; n</b>) return(False), i.e., log<sub>2</sub> S[k] &lt; log<sub>2</sub> n − d + k − 1<br>and in the text “… after k − 1 steps, if S[k] ⋅ 2<sup>d−k+1</sup> &lt; n …”.</div>
+  </div>
+  <!--<p class="why">S[k] ⋅ 2<sup>r</sup> &lt; n is equivalent to log<sub>2</sub> S[k] &lt; log<sub>2</sub> n − r, so the signs of k and d are swapped in the printed test. As printed, the test at the first call (k = 1, S[1] = 1) is 0 &lt; log<sub>2</sub> n + d − 1, which holds for every n ≥ 2, so the procedure returns False immediately and never finds a chain. I ran both versions: the printed one returns False for every n ≥ 2 and every d; the corrected one gives the known minimum lengths (e.g., 5 for 13 and 15, 6 for 34, 9 for 71, 10 for 127). With “d == k” the search also stops one step early, so the d it reports would be the length plus one.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section B.5.2: Crude running-time bound for AdditionChain</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“T(n) ∈ O(2<sup>4 log n log(2 log n)</sup>) = O(2<sup>4 log n + <b>log n log log n</b></sup>) = O((2<sup>log n</sup>)<sup>4 + <b>log log n</b></sup>) = O(n<sup>4</sup>n<sup>4 log log n</sup>)”</div>
+    <div class="box fix"><span class="lab">Should be</span>“= O(2<sup>4 log n + <b>4 log n log log n</b></sup>) = O((2<sup>log n</sup>)<sup>4 + <b>4 log log n</b></sup>) = O(n<sup>4</sup>n<sup>4 log log n</sup>)”</div>
+  </div>
+  <!--<p class="why">4 log n ⋅ log(2 log n) = 4 log n ⋅ (1 + log log n). The factor 4 is dropped in the two middle expressions but reappears in the last one.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section B.5.2: Construction showing d(n) ≤ log n + 3 log n/log log n</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“n = b<sub>0</sub> + b<sub>1</sub>2<sup>s</sup> + b<sub>2</sub>2<sup>2s</sup> + … + b<sub>log n/s</sub>2<sup><b>s log n</b></sup>.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… + b<sub>log n/s</sub>2<sup><b>s ⋅ (log n)/s</b></sup>” (that is, 2<sup>log n</sup>).</div>
+  </div>
+  <!--<p class="why">The j-th digit in base 2<sup>s</sup> has weight 2<sup>sj</sup>, and the last index is j = log n/s.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section B.5.2: Same construction, “for n &gt; 256”</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“Since s &gt; 1/2 log log n for n &gt; 256, and 2<sup>s</sup> &lt; log n/log log n, this is at most the claimed bound for n &gt; 256.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… for sufficiently large n.”</div>
+  </div>
+  <!--<p class="why">With s rounded down, s &gt; ½ log log n fails for many n &gt; 256. For example, n = 2<sup>9</sup>: log log n ≈ 3.17, so s = ⌊3.17 − 1.66⌋ = 1. The step count is then log n + 2<sup>s</sup> + log n/s = 9 + 2 + 9 = 20, which exceeds log n + 3 log n/log log n ≈ 17.5. Checking numerically, the bound holds once log n ≥ 44, and s &gt; ½ log log n holds once log n &gt; 108.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section B.6.1: Side margin, LP for max-flow</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>Maximize f<sub>ts</sub> subject to ∑<sub>(i,k)∈E′</sub> f<sub>ik</sub> − ∑<sub>(k,j)∈E′</sub> f<sub>kj</sub> ≤ 0 ∀k ∈ V, and f<sub>ij</sub> ≥ 0 ∀(i, j) ∈ E.</div>
+    <div class="box fix"><span class="lab">Should be</span>Add the capacity constraints.</div>
+  </div>
+  <!--<p class="why">Without capacity constraints the LP is unbounded: any s–t path plus the edge (t, s) carries an arbitrarily large circulation. Task 1 asks for capacities (“random integer weights from {1, …, 10}”), and these must appear in the LP.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section B.7.1: V<sub>≤1</sub> (at most one value)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“(¬x<sub>i,j,k</sub> ∨ ¬x<sub>i,j,k′</sub>) for each 1 ≤ i ≤ n<sup>2</sup>, 1 ≤ j ≤ n<sup>2</sup>, 1 ≤ k &lt; k′ ≤ n<sup>2</sup>. (Clause-count: <b>O(n<sup>6</sup>)</b> clauses of width 2.)”</div>
+    <div class="box fix"><span class="lab">Should be</span>“(Clause-count: <b>O(n<sup>8</sup>)</b> clauses of width 2.)”</div>
+  </div>
+  <!--<p class="why">There are n<sup>4</sup> cells and about n<sup>4</sup>/2 pairs k &lt; k′ per cell. This matches R<sub>≤1</sub>, C<sub>≤1</sub> and B<sub>≤1</sub>, which are O(n<sup>8</sup>) for the same reason.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section B.7.1: Side margin, A reduction with fewer variables</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>Block indices are written with floors: “B<sub><b>⌊</b>i/n<b>⌋</b>,b</sub>”, “Y<sub>i,<b>⌊</b>j/n<b>⌋</b>,k</sub> and Z<sub><b>⌊</b>i/n<b>⌋</b>,j,k</sub>”, “a = <b>⌊</b>i/n<b>⌋</b>, b = <b>⌊</b>j/n<b>⌋</b>”.</div>
+    <div class="box fix"><span class="lab">Should be</span>Use ceilings: B<sub>⌈i/n⌉,b</sub>, Y<sub>i,⌈j/n⌉,k</sub>, Z<sub>⌈i/n⌉,j,k</sub>, a = ⌈i/n⌉, b = ⌈j/n⌉.</div>
+  </div>
+  <!--<p class="why">Blocks are indexed 1 ≤ a, b ≤ n with rows (a − 1)n + 1 … an (p. 352). With floors, row 1 maps to block 0, and row n + 1 maps to block 1 instead of 2.</p>-->
+</article>
+
+</main>
+</html>
