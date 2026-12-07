@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11 Errata</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each entry shows the printed text beside the correction. */
+:root{
+  --bg:#f7f6f3; --surface:#ffffff; --fg:#1d2330; --muted:#5c6475; --rule:#dcdad3;
+  --ok:#1f6b45; --ok-bg:#e2f1e8;
+  --code-bg:#efeee9; --accent:#274690;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171e; --surface:#1b1f28; --fg:#e7e9ee; --muted:#9aa2b3; --rule:#2c313d;
+  --ok:#7fd1a2; --ok-bg:#16301f; --code-bg:#242936; --accent:#9db4f5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171e; --surface:#1b1f28; --fg:#e7e9ee; --muted:#9aa2b3; --rule:#2c313d;
+  --ok:#7fd1a2; --ok-bg:#16301f; --code-bg:#242936; --accent:#9db4f5; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);margin:0;
+  padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:52rem;margin:0 auto}
+h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.2}
+h2{font-size:1.35rem;margin-top:2.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.sub{color:var(--muted);margin:.4rem 0 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.entry{padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .8rem}
+.where{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0}
+.box{min-width:0;padding:.7rem .9rem;border-radius:6px;font-size:.92rem;background:var(--surface);border:1px solid var(--rule)}
+.box .lab{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.box.fix{border-color:var(--ok);background:var(--ok-bg)} .box.fix .lab{color:var(--ok)}
+code,.m{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+.why{font-size:.93rem;margin:.5rem 0 0}
+@media (max-width:620px){.grid{grid-template-columns:1fr} h1{font-size:1.65rem}}
+</style>
+
+<main>
+<header>
+  <h1>Chapter 11 Errata</h1>
+  <p class="sub">Algorithms: A gentler approach, Chapter 11 “Computational Intractability”</p>
+</header>
+
+
+<h2>Errors</h2>
+
+<article class="entry">
+  <div class="head"><span class="where">First page: Side margin “Millennium Prize Problems”</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“The Poincaré conjecture is the only problem in the list to have been solved. This was done by a Russian mathematician, Grigori Perelman, <b>in 2010</b>.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… solved by Grigori Perelman <b>in 2002–2003</b>. In 2010 he was awarded the Millennium Prize, which he declined.”</div>
+  </div>
+  <!--<p class="why">Perelman posted his proof in 2002–2003, and it was accepted in 2006. 2010 is the year the Clay Institute awarded him the prize, which the next sentence of the margin mentions.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Definition 11.1</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“… Then, we say that <b>Y is polynomial-time reducible to X</b>, denoted by X <span class="m">≤<sub>p</sub></span> Y.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… we say that <b>X is polynomial-time reducible to Y</b>, denoted by X <span class="m">≤<sub>p</sub></span> Y.”</div>
+  </div>
+  <!--<p class="why">In the definition X is solved with a black box for Y, so X reduces to Y. The two statements right after the definition and the text on p. 283 (“a reduction from MIS to problem Y”) also use this direction.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 11.2.5: Side margin, Claim 2 (HAM-CYCLE <span class="m">≤<sub>p</sub></span> TSP)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“… G has a Hamiltonian cycle if and only if G′ has a tour of length at most <b>|V| − 1</b>.” “If G has a Hamiltonian <b>path</b>, then the same path has length <b>|V| − 1</b> in G′ … if there is a tour of length at most <b>|V| − 1</b> in G′, then all the edges in the tour must be weight-1 edges.”</div>
+    <div class="box fix"><span class="lab">Should be</span>Use <b>|V|</b> in all three places, and “If G has a Hamiltonian <b>cycle</b>, then the same cycle has length |V| in G′”.</div>
+  </div>
+  <!--<p class="why">A tour visits all |V| nodes and returns to the start, so it has |V| edges and length at least |V|. With the bound |V| − 1 no tour qualifies and every instance maps to “no”. With the bound |V|, a tour of length at most |V| must use weight-1 edges only, which is the argument that follows.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 11.2.5: Encoding clauses in 3-SAT <span class="m">≤<sub>p</sub></span> HAM-CYCLE, versus Figure 11.13</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“Suppose this is the k<sup>th</sup> time a literal for the variable x<sub>j</sub> appears … Then, we add directed edges <span class="m">(v<sup>j</sup><sub><b>3k−2</b></sub>, w<sub>i</sub>)</span> and <span class="m">(w<sub>i</sub>, v<sup>j</sup><sub><b>3k−1</b></sub>)</span>.”</div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">(v<sup>j</sup><sub><b>3k−1</b></sub>, w<sub>i</sub>)</span> and <span class="m">(w<sub>i</sub>, v<sup>j</sup><sub><b>3k</b></sub>)</span>, or redraw the figure.</div>
+  </div>
+  <!--<p class="why">Figure 11.13 connects the clause nodes to the pairs (v<sub>2</sub>, v<sub>3</sub>) for the first occurrence and (v<sub>5</sub>, v<sub>6</sub>) for the second: (x<sub>1</sub> ∨ x̄<sub>2</sub>) uses v<sup>1</sup><sub>2</sub>, v<sup>1</sup><sub>3</sub> and v<sup>2</sup><sub>2</sub>, v<sup>2</sup><sub>3</sub>, and (x̄<sub>1</sub> ∨ x<sub>2</sub> ∨ x̄<sub>3</sub>) uses v<sup>1</sup><sub>5</sub>, v<sup>1</sup><sub>6</sub>, v<sup>2</sup><sub>5</sub>, v<sup>2</sup><sub>6</sub> and v<sup>3</sup><sub>2</sub>, v<sup>3</sup><sub>3</sub>. The text’s formula would use (v<sub>1</sub>, v<sub>2</sub>) and (v<sub>4</sub>, v<sub>5</sub>). Both versions work and both fit in a chain of 3m + 1 nodes, but text and figure should agree.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 11.2.6: Side margin, Claim 3 (NAE-E4-SAT <span class="m">≤<sub>p</sub></span> NAE-E3-SAT)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“For clause C<sub>i</sub> ≡ (ℓ<sub>1</sub> ∨ ℓ<sub>2</sub> ∨ ℓ<sub>3</sub> ∨ ℓ<sub>4</sub>), we introduce a new variable y<sub>i</sub> and add two clauses (ℓ<sub>1</sub> ∨ ℓ<sub>2</sub> ∨ y<sub>i</sub>) and (<b>ℓ<sub>1</sub> ∨ ℓ<sub>2</sub></b> ∨ ȳ<sub>i</sub>) to ψ′.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… add two clauses (ℓ<sub>1</sub> ∨ ℓ<sub>2</sub> ∨ y<sub>i</sub>) and (<b>ℓ<sub>3</sub> ∨ ℓ<sub>4</sub></b> ∨ ȳ<sub>i</sub>) to ψ′.”</div>
+  </div>
+  <!--<p class="why">As printed, ℓ<sub>3</sub> and ℓ<sub>4</sub> disappear from the formula. The two clauses (ℓ<sub>1</sub> ∨ ℓ<sub>2</sub> ∨ y<sub>i</sub>) and (ℓ<sub>1</sub> ∨ ℓ<sub>2</sub> ∨ ȳ<sub>i</sub>) are NAE-satisfiable exactly when ℓ<sub>1</sub> ≠ ℓ<sub>2</sub>, which is not the condition for the original clause. I checked all 16 assignments of ℓ<sub>1</sub>, …, ℓ<sub>4</sub>: with (ℓ<sub>3</sub> ∨ ℓ<sub>4</sub> ∨ ȳ<sub>i</sub>) the pair of clauses is NAE-satisfiable for some y<sub>i</sub> exactly when not all four literals are equal; the printed version fails, for example on (T, F, F, F).</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 11.3: Side margin “Efficient verifiers”</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“3-coloring: Given a <b>graph–integer pair</b> (G) …” and “Hamiltonian Path: Given a <b>graph–integer pair</b> (G) …”</div>
+    <div class="box fix"><span class="lab">Should be</span>“Given a <b>graph</b> G …” in both items.</div>
+  </div>
+  <!--<p class="why">3-COL and HAM-PATH have no integer in the input.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 11.3: Motivating the definition of NP-complete</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“How do we define the largest integer in S? <b>largest integer in S?</b>” … “since if there is a polynomial-time algorithm for L, <b>then there is a algorithm for L′,</b> then there is a polynomial-time algorithm for every problem in NP!” … “<b>The subset NP</b> is called the NP-complete set.”</div>
+    <div class="box fix"><span class="lab">Should be</span>Delete the repeated words: “How do we define the largest integer in S?” and “… since if there is a polynomial-time algorithm for L, then there is a polynomial-time algorithm for every problem in NP!”. End with “<b>The subset of these hardest problems in NP</b> is called the NP-complete set.”</div>
+  </div>
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 11.3: Showing that a new problem is NP-complete</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“… if L is NP-complete, then to show that another decision problem L′ is NP-complete, ...”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… if L is NP-complete, then to show that another decision problem <b>L′ ∈ NP</b> is NP-complete, ...”</div>
+  </div>
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 11.3: Toward the Cook–Levin Theorem</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“Note that to argue SAT is NP-complete, we will need to show that for every decision problem L in <b>NP-complete</b>, L <span class="m">≤<sub>p</sub></span> SAT. Surely, this cannot be done exhaustively by going over the problems in <b>NP-complete</b> one-by-one …”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… for every decision problem L in <b>NP</b>, L <span class="m">≤<sub>p</sub></span> SAT … by going over the problems in <b>NP</b> one-by-one …”</div>
+  </div>
+  <!--<p class="why">Property (ii) of Definition 11.5 quantifies over all of NP, as the next sentence (“for an arbitrary problem L in NP”) says.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Comprehension quiz 11.3.1, item 11 (PM-SUM)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“PM-SUM: Given positive integers w<sub>1</sub>, …, w<sub>n</sub> find ±1 assignments for variables x<sub>1</sub>, …, x<sub>n</sub> such that <span class="m">Σ<sub>i</sub> x<sub>i</sub> · w<sub>i</sub></span> is minimized.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… such that <span class="m"><b>|</b>Σ<sub>i</sub> x<sub>i</sub> · w<sub>i</sub><b>|</b></span> is minimized” (or: “such that Σ<sub>i</sub> x<sub>i</sub> · w<sub>i</sub> ≥ 0 is minimized”).</div>
+  </div>
+  <!--<p class="why">Since all w<sub>i</sub> are positive, x<sub>i</sub> = −1 for every i minimizes the printed sum, so the problem is trivial. The absolute value turns it into the partition problem, which is what items 11–13 are about.</p>-->
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 11.4.2, the VC problem</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“VC: Given a graph G = (V, E) and a positive integer k, determine if there is a <b>vertex</b> of G of size at most k.” … “is the VC problem FPT with the <b>vertex size</b> k as the parameter?”</div>
+    <div class="box fix"><span class="lab">Should be</span>“… determine if there is a <b>vertex cover</b> of G of size at most k.” … “with the <b>vertex cover size</b> k as the parameter?”</div>
+  </div>
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Section 11.4.3: Side margin, Theorem 11.12 (ETH)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“So, the following <b>conjecture</b> is plausible and should be useful for deriving running time lower bounds. <b>Theorem 11.12</b> (ETH). There is no 2<sup>o(n)</sup> time algorithm for 3-SAT.”</div>
+    <div class="box fix"><span class="lab">Should be</span>“<b>Hypothesis 11.12</b> (ETH) …” (or “Conjecture”).</div>
+  </div>
+</article>
+
+<article class="entry">
+  <div class="head"><span class="where">Exercise 11.24 (Combinatorial auction)</span></div>
+  <div class="grid">
+    <div class="box"><span class="lab">As printed</span>“(i) no item is in more than one bid in A (i.e., <span class="m">∀i, j ∈ A, <b>B<sub>i</sub> ∩ B<sub>j</sub></b> = ∅</span>)”</div>
+    <div class="box fix"><span class="lab">Should be</span><span class="m">∀i, j ∈ A with <b>i ≠ j</b>, <b>S<sub>i</sub> ∩ S<sub>j</sub></b> = ∅</span></div>
+  </div>
+  <!--<p class="why">B<sub>i</sub> is a bid; its set of goods is S<sub>i</sub>. Without i ≠ j the condition fails for i = j whenever S<sub>i</sub> is non-empty.</p>-->
+</article>
+
+</main>
+</html>
